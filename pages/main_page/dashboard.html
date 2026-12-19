@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../fichier/regular/style.css">
+    <link rel="stylesheet" href="../../syles/optimisation.css">
+    <link rel="stylesheet" href="../../output.css">
+
+    <title>Dashboard_stock CD</title>
+
+    <script>
+        const user = localStorage.getItem('userInfo')
+
+        if (!user) {
+            window.location.href = '../compte/compte.html'
+        }
+    </script>
+
+
+</head>
+
+<body class="flex bg-bg font-family">
+    <aside class="sticky top-0 h-screen overflow-y-auto py-5 pl-5 w-66 bg-white">
+        <header class="flex gap-2 items-center font-bold text-2xl mb-5">
+            <div class="size-10 flex items-center justify-center rounded-lg bg-btn text-white ">S</div>
+            <h1>Stock CD</h1>
+        </header>
+        <span class="block bg-gray-100 h-px w-full mb-4"></span>
+        <nav>
+            <ul class="flex flex-col gap-1 pl-3">
+                <li class="flex items-center gap-2 p-2 font-semibold text-md active"><i
+                        class="ph ph-squares-four"></i>Dashboard
+                </li>
+                <li class="flex items-center gap-2 p-2 font-semibold text-md "><i
+                        class="ph ph-cash-register"></i>Vente
+                </li>
+                <li class="flex items-center gap-2 p-2 font-semibold text-md"><i class="ph ph-package"></i>Stock</li>
+                <span class="font-bold text-muted mt-5">Finances</span>
+                <div>
+                    <li class=" flex items-center gap-2 p-2 font-semibold text-md"><i class="ph ph-users"></i>Clients
+                    </li>
+                    <li class="flex items-center gap-2 p-2 font-semibold text-md"><i
+                            class="ph ph-truck"></i>Fournisseurs</li>
+                    <li class="flex items-center gap-2 p-2 font-semibold text-md"><i class="ph ph-credit-card"></i>
+                        Dettes</li>
+                    <li class="flex items-center gap-2 p-2 font-semibold text-md"><i class="ph ph-hand-coins"></i>
+                        Créances</li>
+                    <li class="flex items-center gap-2 p-2 font-semibold text-md"><i class="ph ph-file-text"></i>Rapport
+                    </li>
+                </div>
+                <span class="font-bold text-muted mt-5">Compte</span>
+                <div>
+                    <li class="flex items-center gap-2 p-2 font-semibold text-md"><i class="ph ph-gear"></i>Paramèttre
+                    </li>
+                    <li class="flex items-center gap-2 p-2 font-semibold text-md"><i class="ph ph-info"></i>aide</li>
+                </div>
+            </ul>
+        </nav>
+
+        <div class="bg-btn text-white rounded-lg p-3 mr-4 mt-5">
+            <h1 class="font-bold text-xl mb-2">Mise en jour</h1>
+            <p class="text[14px] text-muted">installer la dernière version du système </p>
+            <button class="mt-2 w-full py-2 px-4 bg-accent rounded-sm font-bold text-btn ">installer</button>
+
+        </div>
+
+    </aside>
+    <main class="grow">
+        <header class=" sticky top-0 z-999 flex items-center justify-between gap-4 p-4 bg-[#fdfdfd] ">
+            <div class=" flex items-center gap-3 grow max-w-200">
+                <div class="relative grow flex bg-bg rounded-lg border border-gray-100">
+                    <i
+                        class="ph ph-magnifying-glass absolute top-1/2 left-4 translate-y-[-50%] font-bold border-r pr-2 border-gray-200"></i>
+                    <input type="search" id="search" placeholder="Rechercher un Clients..."
+                        class="w-full h-full p-3 pl-14 outline-none ">
+                </div>
+                <div class="relative">
+                    <span
+                        class=" absolute -top-1 left-2.5 block size-3 bg-blue-400 rounded-full ring ring-transparent ring-offset-2 ring-offset-white"></span>
+                    <p><i class="ph ph-bell text-xl"></i></p>
+                </div>
+            </div>
+            <div class="grow flex items-center justify-end gap-3 px-3 ">
+                <p class="flex items-center gap-2"><i class="ph ph-calendar"></i><span id="date">12/06/2026</span></p>
+                <p class="flex items-center gap-2"><i class="ph ph-clock "></i><span id="time">14:00</span></p>
+                <div class="flex gap-2 items-center ml-6 ">
+                    <div class="size-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white">
+                        EM</div>
+                    <div>
+                        <p class="font-bold text-muted">Etablissement muvunga</p>
+                        <p>Augustin kisanga</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard section-->
+
+        <section id="dashboard" class="p-4" >
+            <div id="alertNotification"
+                class="flex items-center  gap-2 p-3 bg-[rgba(255,000,000,.01)] border border-gray-100 rounded-md text-red-600 font-semibold">
+                <i class="ph ph-info text-2xl"></i>
+                <span>Stock alert</span>
+                <span class="inline-block size-1.5 bg-red-400 rounded-full"></span>
+                <span id="countProduct">10</span>produits sont en ruptures de stock
+            </div>
+
+            <div class="grid grid-cols-2  md:grid-cols-4 col-4 gap-2 my-5">
+                <div class="relative p-4 rounded-lg shadow-2xs bg-blue-100 overflow-hidden">
+                    <div class="absolute -top-4 -left-2 size-20 rounded-full bg-btn/5"></div>
+                    <div class="absolute -bottom-4 -right-2 size-20 rounded-full bg-btn/5"></div>
+                    <div class="flex justify-between">
+                        <p class="font-semibold">Vente du jour</p>
+                        <p class="flex items-center justify-center size-10 rounded-lg bg-btn/10 text-xl"><i
+                                class="ph ph-money"></i></p>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">20000 CDF</h2>
+                    <small class="flex items-center  gap-1 text-gray-500 font-light text-sm tracking-tight"> <i
+                            class=" ph ph-arrow-up inline-block rotate-35"></i>12% vs hier</small>
+
+                </div>
+                <div class=" relative p-4 rounded-lg shadow-2xs bg-green-100 overflow-hidden">
+                    <div class="absolute -top-4 -left-2 size-20 rounded-full bg-btn/5"></div>
+                    <div class="absolute -bottom-4 -right-2 size-20 rounded-full bg-btn/5"></div>
+                    <div class="flex justify-between">
+                        <p class="font-semibold">Valeur du stock</p>
+                        <p class="flex items-center justify-center size-10 rounded-lg bg-btn/10 text-xl"><i
+                                class="ph ph-package"></i></p>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">67000 CDF</h2>
+                    <small class="flex items-center  gap-1 text-gray-500 font-light text-sm tracking-tight"> <i
+                            class=" ph ph-arrow-up inline-block rotate-35"></i>12% vs hier</small>
+
+
+                </div>
+                <div class=" relative p-4 rounded-lg shadow-2xs bg-red-100 overflow-hidden ">
+                    <div class="absolute -top-4 -left-2 size-20 rounded-full bg-btn/5"></div>
+                    <div class="absolute -bottom-4 -right-2 size-20 rounded-full bg-btn/5"></div>
+                    <div class="flex justify-between">
+                        <p class="font-semibold">Dettes</p>
+                        <p class="flex items-center justify-center size-10 rounded-lg bg-btn/10"><i
+                                class="ph ph-credit-card"></i></p>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">12000 CDF</h2>
+                    <small class="flex items-center  gap-1 text-gray-500 font-light text-sm tracking-tight"> <i
+                            class=" ph ph-arrow-up inline-block rotate-35"></i>12% vs hier</small>
+
+
+                </div>
+                <div class=" relative p-4 rounded-lg shadow-2xs bg-orange-100 overflow-hidden ">
+                    <div class="absolute -top-4 -left-2 size-20 rounded-full bg-btn/5"></div>
+                    <div class="absolute -bottom-4 -right-2 size-20 rounded-full bg-btn/5"></div>
+                    <div class="flex justify-between">
+                        <p class="font-semibold">Total produits</p>
+                        <p class="flex items-center justify-center size-10 rounded-lg bg-btn/10 text-xl"><i
+                                class="ph ph-archive-box"></i></p>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">120</h2>
+                    <small class="flex items-center  gap-1 text-orange-500 font-light text-sm tracking-tight"> <i
+                            class=" ph ph-info "></i>10 en ruptures </small>
+
+
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="shadow rounded-lg bg-white p-5">
+                    <div class="flex justify-between">
+                        <div>
+                            <h3 class="font-bold mb-3">Entrée et Sortie</h3>
+                            <p>Analytique de la semaine</p>
+                        </div>
+                        <select id="selectValue" class="border h-6 rounded-lg outline-none border-gray-300 text-muted ">
+                            <option value="semaine">Semaine</option>
+                            <option value="jour" default>Jour</option>
+                        </select>
+                    </div>
+
+                    <canvas id="entreSortie"></canvas>
+                </div>
+                <div class="shadow rounded-lg bg-white p-5">
+                    <div class="flex justify-between items-center">
+                        <h2 class="font-bold">Mouvement récents</h2>
+                        <a href="" class="bg-accent/30 py-.5 px-3 rounded-full  font-semibold opacity-80">voir tous</a>
+                    </div>
+
+                    <section class="mt-6">
+                        <article class="flex justify-between items-center mb-7">
+                            <div class="flex  gap-2 items-center ">
+                                <div class="flex items-center justify-center size-10 rounded-lg bg-btn/10 text-xl">
+                                    <i class="ph ph-receipt"></i>
+                                </div>
+                                <div>
+                                    <div>
+                                        <h3 class="font-bold">Depense cahier ministre</h3>
+                                        <div class="flex gap-1 items-center text-[12px] font-light text-muted">
+                                            <span>Achat</span>
+                                            <span class="size-1 bg-muted rounded-full"></span>
+                                            <span>papeterie</span>
+                                            <span class="size-1 bg-muted rounded-full"></span>
+                                            <span>il y a 12 min</span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="font-semibold"><span>6 000</span> CD</p>
+                        </article>
+
+                        <article class="flex justify-between items-center mb-7">
+                            <div class="flex  gap-2 items-center ">
+                                <div class="flex items-center justify-center size-10 rounded-lg bg-btn/15 text-xl ">
+                                    <i class="ph ph-money"></i>
+                                </div>
+                                <div>
+                                    <div>
+                                        <h3 class="font-bold">recette </h3>
+                                        <div class="flex gap-1 items-center text-[12px] font-light text-muted">
+                                            <span>vente</span>
+                                            <span class="size-1 bg-muted rounded-full"></span>
+                                            <span>papeterie</span>
+                                            <span class="size-1 bg-muted rounded-full"></span>
+                                            <span>il y a 15 min</span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <p><span>7 000</span> CD</p>
+                        </article>
+
+                        <article class="flex justify-between items-center mb-7">
+                            <div class="flex  gap-2 items-center ">
+                                <div
+                                    class="flex items-center justify-center size-10 rounded-lg bg-btn/10 text-xl border border-gray-100 overflow-hidden ">
+                                    <img src="../../fichier/image/06.jpg" alt="">
+                                </div>
+                                <div>
+                                    <div>
+                                        <h3 class="font-bold">Cahier ministre</h3>
+                                        <div class="flex gap-1 items-center text-[12px] font-light text-muted">
+                                            <span>vente</span>
+                                            <span class="size-1 bg-muted rounded-full"></span>
+                                            <span>papeterie</span>
+                                            <span class="size-1 bg-muted rounded-full"></span>
+                                            <span>il y a 12 min</span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <p><span>6 000</span> CD</p>
+                        </article>
+
+                        <article class="flex justify-between items-center mb-7">
+                            <div class="flex  gap-2 items-center ">
+                                <div
+                                    class="flex items-center justify-center size-10 rounded-lg bg-btn/5 text-xl border border-gray-100 overflow-hidden ">
+                                    <img src="../../fichier/image/05.jpg" alt="photo">
+                                </div>
+                                <div>
+                                    <div>
+                                        <h3 class="font-bold">Cahier ministre</h3>
+                                        <div class="flex gap-1 items-center text-[12px] font-light text-muted">
+                                            <span>vente</span>
+                                            <span class="size-1 bg-muted rounded-full"></span>
+                                            <span>papeterie</span>
+                                            <span class="size-1 bg-muted rounded-full"></span>
+                                            <span>il y a 12 min</span>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <p><span>6 000</span> CD</p>
+                        </article>
+
+                    </section>
+
+
+                </div>
+            </div>
+
+            <div class="shadow p-5 rounded-lg w-full  mt-5 bg-white flex justify-between items-center mb-4">
+                <h2 class="font-bold text-xl">Historique des produits</h2>
+                <div class="flex items-center gap-7">
+                    <div class="flex items-center gap-3">
+                        <div>
+                            <i class="ph ph-funnel"></i>
+                            <span>tier </span>
+                        </div>
+
+                        <div>
+                            <select name="" id=""
+                                class="border border-gray-100  py-0.5 px-2 font-semibold outline-none">
+                                <option value="az">Plus récent</option>
+                                <option value="" selected>plus anciens</option>
+                                <option value="">montat: grand prix</option>
+                                <option value="">montat: petit prix</option>
+                            </select>
+                        </div>
+
+                    </div>
+                    <a href="" class="flex items-center gap-2 py-1 px-4 bg-btn text-white rounded-lg"><i
+                            class="ph ph-archive"></i>voir les archives</a>
+
+                </div>
+
+
+            </div>
+
+            <div class="p-5 w-full rounded-lg shadow overflow-auto bg-white">
+                <table class="border-collapse w-full min-w-50 text-left">
+                    <thead class="bg-btn text-white">
+                        <tr>
+                            <th class="p-2">Article</th>
+                            <th class="p-2">Date</th>
+                            <td class="p-2">Heure</td>
+                            <th class="p-2">prix</th>
+                            <th class="p-2">Stock</th>
+                            <th class="p-2">Status</th>
+                        </tr>
+
+                    </thead>
+                    <tbody class="mt-10">
+                        <tr class="border-b border-gray-100">
+                            <td class="flex gap-4 items-center p-2">
+                                <img src="../../fichier/image/06.jpg" class=" size-12 ">
+                                <p class="font-semibold">bloc note</p>
+                            </td>
+                            <td class="p-2"> 12/12/2026</td>
+                            <td class="p-2">12:30</td>
+                            <td class="p-2">4000 CDF</td>
+                            <td class="p-2 font-semibold">12</td>
+                            <td class="p-2"><span class=" bg-green-100 p-1 rounded-full font-semibold text-gray-500">en
+                                    ordre</span></td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="flex gap-4 items-center p-2">
+                                <img src="../../fichier/image/05.jpg" class=" size-12 ">
+                                <p class="font-semibold">Classeur</p>
+                            </td>
+                            <td class="p-2"> 12/12/2026</td>
+                            <td class="p-2">13:30</td>
+                            <td class="p-2">12000 CDF</td>
+                            <td class="p-2 font-semibold">3</td>
+                            <td class="p-2"><span class=" bg-red-100 p-1 rounded-full font-semibold text-gray-500">en
+                                    rupture</span></td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="flex gap-4 items-center p-2">
+                                <img src="../../fichier/image/16.jpg" class=" size-12 ">
+                                <p class="font-semibold">Encre correctrice</p>
+                            </td>
+                            <td class="p-2"> 12/12/2026</td>
+                            <td class="p-2">12:40</td>
+                            <td class="p-2">7000 CDF</td>
+                            <td class="p-2 font-semibold">15</td>
+                            <td class="p-2"><span class=" bg-green-100 p-1 rounded-full font-semibold text-gray-500">en
+                                    ordre</span></td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="flex gap-4 items-center p-2">
+                                <img src="../../fichier/image/06.jpg" class=" size-12 ">
+                                <p class="font-semibold">bloc note</p>
+                            </td>
+                            <td class="p-2"> 12/12/2026</td>
+                            <td class="p-2">14:30</td>
+                            <td class="p-2">7000 CDF</td>
+                            <td class="p-2 font-semibold">8</td>
+                            <td class="p-2"><span
+                                    class=" bg-orange-100 p-1 rounded-full font-semibold text-gray-500">satisfaisant</span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!--vente section-->
+
+        <section id="sellPage" class="px-4 py-10 relative" style="display: none;">
+            <h2 class="font-bold text-2xl" >Vente des produits</h2>
+            <div class=" sticky top-20  mb-6 flex justify-between items-center bg-bg pt-10 pb-3 px-2 z-30">
+
+                <div class="flex gap-4  ">
+                    <p
+                        class="w-14 h-8 bg-btn text-white border border-gray-100 rounded-lg flex items-center justify-center font-bold p-2">
+                        tous</p>
+                    <p
+                        class="w-14 h-8 bg-white border border-gray-100 rounded-lg flex items-center justify-center font-bold p-2">
+                        time</p>
+                    <p
+                        class="w-14 h-8 bg-white border border-gray-100 rounded-lg flex items-center justify-center font-bold p-2">
+                        date</p>
+                    <p
+                        class="w-14 h-8 bg-white border border-gray-100 rounded-lg flex items-center justify-center font-bold p-2">
+                        all</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div
+                        class="relative border border-gray-100 rounded-lg bg-white flex items-center justify-center  p-1">
+                        <span
+                            class="absolute -top-2 -right-2 size-5 bg-blue-600 text-white font-bold flex items-center justify-center rounded-full ring ring-transparent ring-offset-4 ring-offset-white">10</span>
+                        <i class="ph ph-shopping-cart text-2xl font-black"></i>
+                    </div>
+                    <button
+                        class="px-4 py-2 bg-btn text-white font-bold  rounded-lg cursor-pointer flex items-center justify-center gap-2"><i
+                            class="ph ph-files text-xl"></i> Archive factures</button>
+                </div>
+
+
+            </div>
+
+
+            <div class="grid grid-cols-2 sm:grid-cols-2  md:grid-cols-3 lg:grid-cols-4 gap-2 px-2 z-10  ">
+                <div class="shadow  min-h-70 rounded-lg bg-white overflow-hidden">
+                    <div class="w-full h-45 p-2 overflow-hidden relative bg-[#0B5CFF]/2 ">
+                        <img src="../../fichier/image/06.jpg" alt="" class="h-full w-full object-contain">
+                        <div
+                            class="absolute top-3 left-2 flex items-center gap-1  py-px px-2 rounded-full text-center bg-green-100  text-green-600 text-sm font-semibold">
+                            <span class="size-1.5 bg-green-600 rounded-full ring ring-offset-2  "></span>En stock
+                        </div>
+
+                        <i class="ph ph-heart absolute top-3 right-2"></i>
+                    </div>
+                    <div class="bg-white w-full h-full p-4">
+                        <div class="flex justify-between  mb-4">
+                            <div>
+                                <h2 class="font-bold text-md text-muted">Bloc note</h2>
+                                <div class="flex gap-1 items-center text-muted ">
+                                    <small>Produit</small>
+                                    <span class="size-1 bg-muted rounded-full"></span>
+                                    <small>papeterie</small>
+                                </div>
+
+                            </div>
+                            <p class="font-bold text-btn">12 000 CDF</p>
+                        </div>
+                        <button
+                            class="flex items-center justify-center gap-1 bg-btn text-white font-semibold w-full m-auto px-4 py-2 rounded-lg cursor-pointer">
+                            <i class="ph ph-plus font-extrabold"></i> Ajouter
+                            au panier</button>
+                    </div>
+                </div>
+
+                <div class="shadow  min-h-70 rounded-lg bg-white overflow-hidden">
+                    <div class="w-full h-45  overflow-hidden relative bg-[#0B5CFF]/2 ">
+                        <img src="../../fichier/image/05.jpg" alt="" class="h-full w-full object-contain">
+                        <div
+                            class="absolute top-3 left-2 flex items-center gap-1  py-px px-2 rounded-full text-center bg-green-100  text-green-600 text-sm font-semibold">
+                            <span class="size-1.5 bg-green-600 rounded-full ring ring-offset-2  "></span>En stock
+                        </div>
+                        <i class="ph ph-heart absolute top-3 right-2"></i>
+                    </div>
+                    <div class="bg-white w-full h-full p-4">
+                        <div class="flex justify-between  mb-4">
+                            <div>
+                                <h2 class="font-bold text-md text-muted">Classeur</h2>
+                                <div class="flex gap-1 items-center text-muted ">
+                                    <small>Produit</small>
+                                    <span class="size-1 bg-muted rounded-full"></span>
+                                    <small>papeterie</small>
+                                </div>
+
+                            </div>
+                            <p class="font-bold text-btn">23 000 CDF</p>
+                        </div>
+                        <button
+                            class="flex items-center justify-center gap-1 bg-btn text-white font-semibold w-full m-auto px-4 py-2 rounded-lg cursor-pointer">
+                            <i class="ph ph-plus font-extrabold"></i> Ajouter
+                            au panier</button>
+                    </div>
+                </div>
+
+                <div class="shadow  min-h-70 rounded-lg bg-white overflow-hidden">
+                    <div class="w-full h-45  overflow-hidden relative bg-[#0B4CFF]/2 ">
+                        <img src="../../fichier/image/16.jpg" alt="" class="h-full w-full object-contain">
+                        <div
+                            class="absolute top-3 left-2 flex items-center gap-1  py-px px-2 rounded-full text-center bg-green-100  text-green-600 text-sm font-semibold">
+                            <span class="size-1.5 bg-green-600 rounded-full ring ring-offset-2  "></span>En stock
+                        </div>
+                        <i class="ph ph-heart absolute top-3 right-2"></i>
+                    </div>
+                    <div class="bg-white w-full h-full p-4">
+                        <div class="flex justify-between  mb-4">
+                            <div>
+                                <h2 class="font-bold text-md text-muted">Encre correctrice</h2>
+                                <div class="flex gap-1 items-center text-muted ">
+                                    <small>Produit</small>
+                                    <span class="size-1 bg-muted rounded-full"></span>
+                                    <small>papeterie</small>
+                                </div>
+
+                            </div>
+                            <p class="font-bold text-btn"> 1 000 CDF</p>
+                        </div>
+                        <button
+                            class="flex items-center justify-center gap-1 bg-btn text-white font-semibold w-full m-auto px-4 py-2 rounded-lg cursor-pointer">
+                            <i class="ph ph-plus font-extrabold"></i> Ajouter
+                            au panier</button>
+                    </div>
+                </div>
+
+                <div class="shadow  min-h-70 rounded-lg bg-white overflow-hidden">
+                    <div class="w-full h-45 overflow-hidden relative bg-[#0B5CFF]/2 ">
+                        <img src="../../fichier/image/8.jpg" alt="" class="h-full w-full object-contain">
+                        <div
+                            class="absolute top-3 left-2 flex items-center gap-1  py-px px-2 rounded-full text-center bg-green-100  text-green-600 text-sm font-semibold">
+                            <span class="size-1.5 bg-green-600 rounded-full ring ring-offset-2  "></span>En stock
+                        </div>
+                        <i class="ph ph-heart absolute top-3 right-2"></i>
+                    </div>
+                    <div class="bg-white w-full h-full p-4">
+                        <div class="flex justify-between  mb-4">
+                            <div>
+                                <h2 class="font-bold text-md text-muted">Cahier ministre</h2>
+                                <div class="flex gap-1 items-center text-muted ">
+                                    <small>Produit</small>
+                                    <span class="size-1 bg-muted rounded-full"></span>
+                                    <small>papeterie</small>
+                                </div>
+
+                            </div>
+                            <p class="font-bold text-btn">5 000 CDF</p>
+                        </div>
+                        <button
+                            class="flex items-center justify-center gap-1 bg-btn text-white font-semibold w-full m-auto px-4 py-2 rounded-lg cursor-pointer">
+                            <i class="ph ph-plus font-extrabold"></i> Ajouter
+                            au panier</button>
+                    </div>
+                </div>
+
+                <div class="shadow  min-h-70 rounded-lg bg-white overflow-hidden">
+                    <div class="w-full h-45  overflow-hidden relative bg-[#0B5CFF]/2 ">
+                        <img src="../../fichier/image/05.jpg" alt="" class="h-full w-full object-contain">
+                        <span
+                            class="absolute top-3 left-2 p-px px-2 rounded-full text-center bg-green-100  text-green-600 text-sm font-semibold">En
+                            stock</span>
+                        <i class="ph ph-heart absolute top-3 right-2"></i>
+                    </div>
+                    <div class="bg-white w-full h-full p-4">
+                        <div class="flex justify-between  mb-4">
+                            <div>
+                                <h2 class="font-bold text-md text-muted">Classeur</h2>
+                                <div class="flex gap-1 items-center text-muted ">
+                                    <small>Produit</small>
+                                    <span class="size-1 bg-muted rounded-full"></span>
+                                    <small>papeterie</small>
+                                </div>
+
+                            </div>
+                            <p class="font-bold text-btn">23 000 CDF</p>
+                        </div>
+                        <button
+                            class="flex items-center justify-center gap-1 bg-btn text-white font-semibold w-full m-auto px-4 py-2 rounded-lg cursor-pointer">
+                            <i class="ph ph-plus font-extrabold"></i> Ajouter
+                            au panier</button>
+                    </div>
+                </div>
+
+                <div class="shadow  min-h-70 rounded-lg bg-white overflow-hidden">
+                    <div class="w-full h-45 p-2 overflow-hidden relative bg-[#0B5CFF]/2 ">
+                        <img src="../../fichier/image/06.jpg" alt="" class="h-full w-full object-contain">
+                        <div
+                            class="absolute top-3 left-2 flex items-center gap-1  py-px px-2 rounded-full text-center bg-green-100  text-green-600 text-sm font-semibold">
+                            <span class="size-1.5 bg-green-600 rounded-full ring ring-offset-2  "></span>En stock
+                        </div>
+                        <i class="ph ph-heart absolute top-3 right-2"></i>
+                    </div>
+                    <div class="bg-white w-full h-full p-4">
+                        <div class="flex justify-between  mb-4">
+                            <div>
+                                <h2 class="font-bold text-md text-muted">Bloc note</h2>
+                                <div class="flex gap-1 items-center text-muted ">
+                                    <small>Produit</small>
+                                    <span class="size-1 bg-muted rounded-full"></span>
+                                    <small>papeterie</small>
+                                </div>
+
+                            </div>
+                            <p class="font-bold text-btn">12 000 CDF</p>
+                        </div>
+                        <button
+                            class="flex items-center justify-center gap-1 bg-btn text-white font-semibold w-full m-auto px-4 py-2 rounded-lg cursor-pointer">
+                            <i class="ph ph-plus font-extrabold"></i> Ajouter
+                            au panier</button>
+                    </div>
+                </div>
+
+                <div class="shadow  min-h-70 rounded-lg bg-white overflow-hidden">
+                    <div class="w-full h-45 overflow-hidden relative bg-[#0B5CFF]/2 ">
+                        <img src="../../fichier/image/8.jpg" alt="" class="h-full w-full object-contain">
+                        <div
+                            class="absolute top-3 left-2 flex items-center gap-1  py-px px-2 rounded-full text-center bg-green-100  text-green-600 text-sm font-semibold">
+                            <span class="size-1.5 bg-green-600 rounded-full ring ring-offset-2  "></span>En stock
+                        </div>
+                        <i class="ph ph-heart absolute top-3 right-2"></i>
+                    </div>
+                    <div class="bg-white w-full h-full p-4">
+                        <div class="flex justify-between  mb-4">
+                            <div>
+                                <h2 class="font-bold text-md text-muted">Cahier ministre</h2>
+                                <div class="flex gap-1 items-center text-muted ">
+                                    <small>Produit</small>
+                                    <span class="size-1 bg-muted rounded-full"></span>
+                                    <small>papeterie</small>
+                                </div>
+
+                            </div>
+                            <p class="font-bold text-btn">5 000 CDF</p>
+                        </div>
+                        <button
+                            class="flex items-center justify-center gap-1 bg-btn text-white font-semibold w-full m-auto px-4 py-2 rounded-lg cursor-pointer">
+                            <i class="ph ph-plus font-extrabold"></i> Ajouter
+                            au panier</button>
+                    </div>
+                </div>
+
+                <div class="shadow  min-h-70 rounded-lg bg-white overflow-hidden">
+                    <div class="w-full h-45  overflow-hidden relative bg-[#0B4CFF]/2 ">
+                        <img src="../../fichier/image/16.jpg" alt="" class="h-full w-full object-contain">
+                        <div
+                            class="absolute top-3 left-2 flex items-center gap-1  py-px px-2 rounded-full text-center bg-green-100  text-green-600 text-sm font-semibold">
+                            <span class="size-1.5 bg-green-600 rounded-full  ring ring-offset-2 "></span>En stock
+                        </div>
+                        <i class="ph ph-heart absolute top-3 right-2"></i>
+                    </div>
+                    <div class="bg-white w-full h-full p-4">
+                        <div class="flex justify-between  mb-4">
+                            <div>
+                                <h2 class="font-bold text-md text-muted">Encre correctrice</h2>
+                                <div class="flex gap-1 items-center text-muted ">
+                                    <small>Produit</small>
+                                    <span class="size-1 bg-muted rounded-full"></span>
+                                    <small>papeterie</small>
+                                </div>
+
+                            </div>
+                            <p class="font-bold text-btn"> 1 000 CDF</p>
+                        </div>
+                        <button
+                            class="flex items-center justify-center gap-1 bg-btn text-white font-semibold w-full m-auto px-4 py-2 rounded-lg cursor-pointer">
+                            <i class="ph ph-plus font-extrabold"></i> Ajouter
+                            au panier</button>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <!-- carte panier-->
+
+            <div class="absolute top-0 bottom-0 left-0 right-0 flex justify-end shadow" hidden>
+                <div class="h-full w-full max-w-100 bg-white p-2">
+                    <div class="sticky top-1 flex justify-between p-4 bg-bg shadow ">
+                        <h2 class="font-bold flex items-center gap-2 text-xl"><i class="ph ph-shopping-cart"></i>Panier
+                        </h2>
+                        <p><span></span>articles</p>
+                    </div>
+
+                    <div class="p-3 flex flex-col gap-4 shadow rounded-lg  mt-2 border border-gray-100">
+                        <article class="flex items-center  justify-between border border-gray-100 p-2 rounded-lg  ">
+                            <div class="flex items-center gap-3 font-bold">
+                                <div class="size-12 rounded-lg bg-gray-50">
+                                    <img src="../../fichier/image/06.jpg" alt="photo">
+                                </div>
+                                <h3>Bloc note</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="border border-gray-50 shadow flex items-center justify-center cursor-pointer active:bg-btn active:text-white"><i class="ph ph-minus"></i></button>
+                                <span class="font-bold">0</span>
+                                <button class="border border-gray-50 shadow flex items-center justify-center cursor-pointer active:bg-btn active:text-white"><i class="ph ph-plus "></i></button>
+                                
+                            </div>
+                            <div class="flex items-center gap-4 font-bold">
+                                <p>12000</p>
+                                <button class="size-8 rounded-lg bg-red-500 flex items-center justify-center text-white cursor-pointer"><i class="ph ph-trash text-xl cursor-pointer "></i></button>
+                            </div>
+                        </article>
+
+                        <article class="flex items-center  justify-between border border-gray-100 p-2 rounded-lg  ">
+                            <div class="flex items-center gap-3 font-bold">
+                                <div class="size-12 rounded-lg bg-gray-50">
+                                    <img src="../../fichier/image/05.jpg" alt="photo">
+                                </div>
+                                <h3>Classeur</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="border border-gray-50 shadow flex items-center justify-center cursor-pointer active:bg-btn active:text-white"><i class="ph ph-minus"></i></button>
+                                <span class="font-bold">0</span>
+                                <button class="border border-gray-50 shadow flex items-center justify-center cursor-pointer active:bg-btn active:text-white"><i class="ph ph-plus "></i></button>
+                            </div>
+                            <div class="flex items-center gap-4 font-bold">
+                                <p>12000</p>
+                                <button class="size-8 rounded-lg bg-red-500 flex items-center justify-center text-white cursor-pointer"><i class="ph ph-trash text-xl cursor-pointer "></i></button>
+                            </div>
+                        </article>
+                        <article class="flex items-center  justify-between border border-gray-100 p-2 rounded-lg  ">
+                            <div class="flex items-center gap-3 font-bold">
+                                <div class="size-12 rounded-lg bg-gray-50">
+                                    <img src="../../fichier/image/05.jpg" alt="photo">
+                                </div>
+                                <h3>Bloc note</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="border border-gray-50 shadow flex items-center justify-center cursor-pointer active:bg-btn active:text-white"><i class="ph ph-minus"></i></button>
+                                <span class="font-bold">0</span>
+                                <button class="border border-gray-50 shadow flex items-center justify-center cursor-pointer active:bg-btn active:text-white"><i class="ph ph-plus "></i></button>
+                                
+                            </div>
+                            <div class="flex items-center gap-4 font-bold">
+                                <p>12000</p>
+                                <button class="size-8 rounded-lg bg-red-500 flex items-center justify-center text-white cursor-pointer"><i class="ph ph-trash text-xl cursor-pointer "></i></button>
+                            </div>
+                        </article>
+
+                        <article class="flex items-center  justify-between border border-gray-100 p-2 rounded-lg  ">
+                            <div class="flex items-center gap-3 font-bold">
+                                <div class="size-12 rounded-lg bg-gray-50">
+                                    <img src="../../fichier/image/05.jpg" alt="photo">
+                                </div>
+                                <h3>Bloc note</h3>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="border border-gray-50 shadow flex items-center justify-center cursor-pointer active:bg-btn active:text-white"><i class="ph ph-minus"></i></button>
+                                <span class="font-bold">0</span>
+                                <button class="border border-gray-50 shadow flex items-center justify-center cursor-pointer active:bg-btn active:text-white"><i class="ph ph-plus "></i></button>
+                                
+                            </div>
+                            <div class="flex items-center gap-4 font-bold">
+                                <p>12000</p>
+                                <button class="size-8 rounded-lg bg-red-500 flex items-center justify-center text-white cursor-pointer"><i class="ph ph-trash text-xl cursor-pointer "></i></button>
+                                
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="shadow p-4 mt-4 rounded-lg">
+                        <div class="border-b border-dashed border-gray-200  py-2"> 
+                            <div class="flex justify-between mb-2">
+                                <p>Sous total</p>
+                                <p>80000</p>
+                            </div>
+                            <div class="flex justify-between">
+                                <label for="discount">Remise <input type="number" id="discount" class="border border-gray-300 w-35 px-2 outline-none placeholder:text-[14px]" placeholder="montant à réduit"></label>
+                                <p> - <span>90</span></p>
+                               
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div></div>
+        </section>
+
+        <footer>
+
+        </footer>
+    </main>
+    <script src="../../scripts/chart.umd.min.js"></script>
+    <script>
+
+        const ctx = document.getElementById('entreSortie').getContext('2d')
+
+        const entreSortie = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Lun', 'Mar', 'Mer', 'Jeu', 'vend', 'sam', 'Dim'],
+                datasets: [
+                    {
+                        label: 'Entrées',
+                        data: [24000, 300, 500, 6507, 9000, 4056, 9806],
+                        backgroundColor: '#22c55e',
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Sorties',
+                        data: [2400, 1300, 3500, 30000, 8709, 567, 5607],
+                        backgroundColor: '#f00',
+                        borderRadius: 6
+                    }
+                ]
+            },
+            option: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+    </script>
+    <script>
+        const Dashboard = document.querySelector('#dashboard')
+        const sellPage = document.querySelector('#sellPage')
+
+        const li = document.querySelector('ul li:first-child')
+        const li2 = document.querySelector('ul li:nth-child(2)')
+
+        li.addEventListener('click', function (e){
+            Dashboard.style.display = 'block'
+            sellPage.style.display = 'none'
+            li.classList.add('active')
+            li2.classList.remove('active')
+            console.log(e.currentTarget)
+        })
+
+        li2.addEventListener('click', function () {
+            Dashboard.style.display = 'none'
+            sellPage.style.display = 'block'
+
+            li.classList.remove('active')
+            li2.classList.add('active')
+        }) 
+
+    </script>
+</body>
+
+</html>

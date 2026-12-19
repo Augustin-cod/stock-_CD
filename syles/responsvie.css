@@ -1,0 +1,52 @@
+@media (max-width:720px) {
+    section{
+        flex-wrap: wrap-reverse;
+    }
+}
+@media (max-width:450px) {
+    header button{
+        display: none;
+    }
+    header i{
+        display: block;
+    }
+   
+    nav{
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        border-top-left-radius: 10px;
+        border-top-right-radius:10px ;
+        background-color: rgb(255,255,255);
+        padding: 20px;
+        transform: translateY(100%);
+        transition: all 500ms ease;
+        
+    }
+    nav.show{
+        transform: translateY(0%);
+    }
+    nav ul {
+        display: block;
+        line-height: 2.5;
+        text-align: center;
+
+        
+
+    }
+
+    .btns .btn {
+        width: 100%;
+        margin-bottom: 1rem;
+        margin: auto inherit;
+        
+    }
+
+    .right-footer{
+        display: none;
+    }
+    .footer-btn{
+        display: block;
+    }
+}

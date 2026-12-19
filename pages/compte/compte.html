@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../../fichier/css/all.min.css">
+  <link rel="stylesheet" href="../../output.css">
+  <link rel="stylesheet" href="../../syles/optimisation.css">
+  <script src="../../scripts/index.js" type="module" defer></script>
+  <script src="../../scripts/main.js" type="module" defer></script>
+
+  <title>Espace compte - Stock CD</title>
+  <style>
+    -webkit::-ms-reveal {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="pb-5 min-h-screen font-family">
+
+  <!-- C'EST LE BACKGROUND DE L'IA -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <!-- Rond vert en haut à droite -->
+    <div class="absolute -top-[30%] -right-[18%] w-[80%] h-[80%] rounded-full bg-accent/40 blur-[90px]"></div>
+    <div class="absolute -bottom-[30%] -left-[18%] w-[85%] h-[85%] rounded-full bg-accent/40 blur-[90px]"></div>
+    <!-- Rond vert en bas à gauche -->
+    <div class="absolute -bottom-[28%] -left-[18%] w-[72%] h-[72%] rounded-full bg-accent/30 blur-[110px]"></div>
+    <!-- Rond blanc au milieu pour éclaircir -->
+    <div
+      class="absolute top-[42%] left-[52%] -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-white/70 blur-[80px]">
+    </div>
+    <!-- Les petits points -->
+    <div class="absolute inset-0 opacity-[0.03]"
+      style="background-image: radial-gradient(circle at 1px 1px, #0F172A 1px, transparent 0); background-size: 32px 32px;">
+    </div>
+  </div>
+
+  <!-- TON CONTENU APRES -->
+ 
+    <header class=" sticky top-3 mt-4 w-full max-w-250 mx-auto  flex justify-between items-center  z-60">
+      <div class="flex gap-4 items-center font-bold text-xl tracking-[-.6px]">
+        <div class="size-10 rounded-full bg-btn text-white font-black flex items-center justify-center text-2xl">S</div>
+        Stock CD
+      </div>
+      <nav id="nav-compte" class="  p-2 rounded-full bg-white border border-gray-100 font-medium">
+        <ul class="flex gap-5 items-center text-[#4a4a4a] font-semibold">
+          <li id="logBtn" class="active rounded-full py-1 px-3  cursor-pointer">Connexion</li>
+          <li id="signBtn" class="rounded-full py-1 px-3 cursor-pointer">Inscription</li>
+          <li class="rounded-full py-1 px-3 cursor-pointer">A propos de nous</li>
+        </ul>
+      </nav>
+      <div>
+        <a href="#" target="_blank"
+          class="flex items-center justify-center gap-2 text-white font-bold bg-btn py-3 px-4 rounded-full  "><i
+            class="fa-brands fa-whatsapp text-xl"></i>Groupe whatsApp</a>
+      </div>
+    </header>
+
+
+  <main class="w-full max-w-300 m-auto  mt-10 relative  z-50 ">
+
+    <!--login form-->
+
+    <section id="logInForm" hidden  class=" w-full flex gap-10 justify-center items-start  ">
+      <div class="bg-white rounded-2xl p-7 w-full max-w-100 shadow-2xl z-50">
+        <div class="flex justify-start gap-5">
+          <div class="size-10 bg-btn rounded-lg font-black text-white text-2xl flex items-center justify-center">S</div>
+          <div>
+            <h2 class="font-bold">Stock CD</h2>
+            <div class="text-[12px] text-muted flex items-center gap-1">
+              <small>BIRERE </small>
+              <span class="size-1 bg-muted rounded-full inline-block "></span>
+              <small>COMMERCE</small>
+            </div>
+          </div>
+
+        </div>
+        <h2 class="text-2xl font-bold mt-4">Bon retour</h2>
+        <small>Gérer votre boutique Birere</small>
+        <form>
+          <div class="relative mt-4">
+            <label for="user" class="block text-muted font-semibold text-[14px] mb-2">EMAIL OU TELEPHONE</label>
+            <input type="text" id="user"
+              class="w-full rounded-sm border border-gray-100 py-2 px-4 mb-3 bg-[rgba(100,100,100,.01)] outline-none focus:shadow-[0px_0px_4px_#C9F37D]"
+              placeholder="ex:kakivu@gmail.com">
+            <i class="fa-regular fa-envelope absolute right-4 top-1/2 text-muted "></i>
+          </div>
+          <div class="relative">
+            <label for="mdp" class="block text-muted font-semibold text-[14px] mb-2">MOT DE PASSE</label>
+            <input type="password" id="mdp"
+              class="w-full rounded-sm border border-gray-100 py-2 px-4 mb-3 bg-[rgba(100,100,100,.01)] outline-none focus:shadow-[0px_0px_4px_#C9F37D]"
+              placeholder="......">
+            <div
+              class="absolute right-2 top-1/2 text-muted flex gap-2 bg-white border border-gray-100 rounded-lg p-1 translate-y-[-10%] ">
+              <span class="text-[10px] font-light">AFFICHER</span><i class="fa-regular fa-eye "></i>
+            </div>
+          </div>
+          <div class="flex justify-between items-center text-muted mt-2 mb-4 text-[14px]">
+            <label for="checkbox " class="flex items-center gap-2"> <input type="checkbox" id="checkbox"
+                class="bg-btn">me
+              souvenir</label>
+            <button id="rememberBtn" type="button" class="underline decoration-2 decoration-accent underline-offset-2 text-black font-bold cursor-pointer">Mot de
+              passe oublié</button>
+          </div>
+          <button  class="w-full py-2 px-4 bg-btn text-white font-bold rounded-lg cursor-pointer">Se connecter <i
+              class="fa-solid fa-arrow-right relative top-0.5 left-1"></i></button>
+          <div class="flex items-center justify-center gap-2 my-4 text-muted">
+            <span class="inline-block h-px w-full bg-gray-100"></span>
+            <span>ou</span>
+            <span class="inline-block h-px w-full bg-gray-100"></span>
+          </div>
+        </form>
+        <button class="py-2 px-4 border border-gray-100 w-full rounded-lg font-bold opacity-80"><span
+            class=" inline-block text-xl mr-2 mt-2 ">G</span> Continuer avc Google</button>
+        <div class="flex items-center justify-center gap-1 mt-4 text-[14px]">
+          <p>pas de compte ?</p>
+          <a href="#" class="font-bold underline decoration-2 decoration-accent underline-offset-2">Inscription</a>
+        </div>
+      </div>
+      <div class="z-40 w-full max-w-100">
+        <div class="bg-white rounded-2xl p-4  shadow-2xl z-40">
+          <div class="flex justify-between items-center text-[12px] text-muted mb-4 px-5 pt-4">
+            <p class="font-semibold">COMPTES DEMO</p>
+            <span>Live Preview</span>
+          </div>
+          <div class="px-5">
+            <div class="flex gap-3 mb-6 ">
+              <div class="size-10 rounded-lg bg-btn text-white font-black flex items-center justify-center text-xl">CD
+              </div>
+              <div class="text-[12px] text-[#444]">
+                <h2>Admin <span class="bg-btn text-white text-[10px] p-1 rounded-full">Propriétaire</span></h2>
+                <p>CD Lighter </p> <small>+243 847 668 380 . cdlighter@gmail.com</small>
+              </div>
+            </div>
+            <div class="flex gap-3 ">
+              <div
+                class="size-10 rounded-lg bg-accent text-white font-black flex items-center justify-center text-[1rem]">
+                EM
+              </div>
+              <div class="text-[12px] text-[#444]">
+                <h2>Ets Muvunga <span class="bg-btn text-white text-[10px] p-1 rounded-full">Utilisateur</span></h2>
+                <p>A Muvunga </p> <small>+243 847 668 380 . etsmuvunga1@gmail.com</small>
+              </div>
+            </div>
+
+          </div>
+          <div
+            class=" relative w-full rounded-lg bg-btn text-[#E2E2E2] p-5 flex gap-2 text-[12px] leading-relaxed items-center mt-5">
+            <div class="size-10 rounded-lg bg-white/10 text-white font-black flex items-center justify-center text-xl">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <h2>BIRERE MARKET</h2>
+              <div class="flex">
+                <p>Ouvert &nbsp;</p>
+                <span></span>
+                <p>07:30-18:30</p>
+              </div>
+              <div class="absolute top-1/2 right-5 size-2 bg-accent rounded-full animate-pulse "></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div
+            class=" relative  w-full rounded-lg bg-accent text-black p-5 flex gap-2 text-[12px] leading-relaxed items-center mt-5 overflow-hidden">
+            <div
+              class=" shrink-0 size-10 rounded-lg bg-btn text-white font-black flex items-center justify-center text-xl">
+              <i class="fa-solid fa-mobile"></i>
+            </div>
+            <div>
+              <h2 class="font-extrabold">Paiement sécurisé AIRTEL <span
+                  class="size-1 rounded-full bg-muted inline-block"></span> M-PESA <span
+                  class="size-1 rounded-full bg-muted inline-block"></span> ORANGE</h2>
+              <p class="">chiffrement de bout en bout. Vos données restent confidentielles jamais partagées</p>
+            </div>
+            <div class="absolute size-20 bg-btn/10 rounded-full  -bottom-4 -right-4 "></div>
+            <div class="absolute size-20 bg-btn/10 rounded-full  -top-4 -left-4 "></div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--SignUp form-->
+
+    <secition id="signUpForm" hidden  class="  flex items-start justify-center gap-5   ">
+
+      <div class=" w-full max-w-150  bg-white  z-50 rounded-2xl shadow-2xl p-8 ">
+        <h2 class="text-[30px] font-bold mt-4 mb-1 text-center">Créer votre boutique </h2>
+        <small class="text-center block opacity-70">Stock CD - Plateforme de gestion - sécurité garantie</small>
+
+
+        <form id="signUpForm" class="mt-8">
+          <div class="flex gap-4 ">
+            <div class="w-full">
+              <label for="assName">Nom de la boutique</label>
+              <input type="text" class=" input placeholder:text-[14px]" id="assName" placeholder="ex: Ets mapendo "
+                required>
+            </div>
+            <div class="w-full">
+              <label for="userName">Nom complet du gérant</label>
+              <input type="text" class="input placeholder:text-[14px]" id="userName" placeholder="ex: John Doe "
+                required>
+            </div>
+          </div>
+          <div class="w-full">
+            <label for="typeActiviti">Type de commerce </label>
+            <input type="text" class="input placeholder:text-[14px]" id="typeActiviti" placeholder="ex: vente ordinateur "
+              required>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-full">
+              <label for="userContact">Téléphone</label>
+              <div class="flex gap-1 items-center w-full relative ">
+                <span class="absolute bottom-5 p-1 border border-gray-100 bg-gray-50  font-bold">+243</span>
+                <input type="tel" class="input placeholder:text-[14px]" id="userContact" placeholder="ex: 99xxxxxxxx "
+                  required>
+              </div>
+
+            </div>
+            <div class="w-full">
+              <label for="userName">E-mail professionnel</label>
+              <input type="email" class="input placeholder:text-[14px]" id="userEmail" placeholder="ex: mapendo@gmail.com "
+                required>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-full">
+              <label for="userMdp">Mot de passe</label>
+              <div class="relative">
+                <input type="password" class="input placeholder:text-[14px]" id="UserMdp" placeholder="Mot de passe "
+                  required>
+                <i class="fa-regular fa-eye absolute top-1/2 translate-y-[-50%] right-4 text-muted"></i>
+              </div>
+            </div>
+            <div class="w-full">
+              <label for="mdpConfirm">Confirmez mot de passe</label>
+              <div class="relative">
+                <input type="password" class="input placeholder:text-[14px]" id="mdpConfirm"
+                  placeholder="Confirme mot de passe " required>
+                <i class="fa-regular fa-eye absolute top-1/2 translate-y-[-50%] right-4 text-muted"></i>
+              </div>
+            </div>
+          </div>
+          <small id="msg" class="text-red-500 bg-red-50 p-1 rounded-full"></small>
+
+          <div>
+            <label for="checkCond" class="flex items-center gap-2 text-[#444]"> <input type="checkbox" name=""
+                id="checkCond" required> En
+              contunuant vous acceptez les <span
+                class="underline decoration-3 decoration-accent underline-offset-2 font-bold text-black">conditions
+                d'utilisation</span> </label>
+          </div>
+
+          <button class="bg-btn w-full py-2 px-4 rounded-lg cursor-pointer text-white font-bold mt-4 ">Inscription <i
+              class="fa-solid fa-circle-arrow-right"></i></button>
+
+
+        </form>
+
+      </div>
+      <div class="z-50">
+        <div class="bg-white shadow-2xl rounded-2xl p-4  w-full max-w-100">
+          <h2 class="text-center font-bold text-lg mb-3 uppercase"> Photo </h2>
+
+          <input type="file" id="photo" hidden> <label for="photo"
+            class="flex items-center justify-center h-40 w-full border border-dashed rounded-sm text-3xl bg-btn text-white cursor-pointer">
+            <i class="fa regular fa-camera"></i></label>
+          <div id="photo" class="h-40 w-full" hidden></div>
+          <div class="flex items-center justify-center gap-1 mt-4 text-[14px]">
+            <p>Déjà inscrit ?</p>
+            <a href="#" class="font-bold underline decoration-2 decoration-accent underline-offset-2">Se connecter</a>
+          </div>
+          <hr class="text-gray-200 my-4">
+          <button
+            class="py-2.5 px-4 border border-gray-100 w-full rounded-lg font-bold opacity-80 bg-btn text-white cursor-pointer"><span
+              class=" inline-block text-xl mr-2  ">G</span> Continuer avc Google</button>
+        </div>
+        <div class="z-40 w-full max-w-100">
+
+
+          <div>
+            <div
+              class=" relative  w-full rounded-lg bg-accent text-black p-5 flex gap-2 text-[12px] leading-relaxed items-center mt-5 overflow-hidden">
+              <div
+                class=" shrink-0 size-10 rounded-lg bg-btn text-white font-black flex items-center justify-center text-xl">
+                <i class="fa-solid fa-mobile"></i>
+              </div>
+              <div>
+                <h2 class="font-extrabold flex items-center gap-1">Paiement sécurisé AIRTEL <span
+                    class="size-1 rounded-full bg-muted inline-block"></span> M-PESA <span
+                    class="size-1 rounded-full bg-muted inline-block"></span> ORANGE</h2>
+                <p class="">chiffrement de bout en bout. Vos données restent confidentielles jamais partagées</p>
+              </div>
+              <div class="absolute size-20 bg-btn/10 rounded-full  -bottom-4 -right-4 "></div>
+              <div class="absolute size-20 bg-btn/10 rounded-full  -top-4 -left-4 "></div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </secition>
+
+    <!--OTP verification form-->
+
+    <section id="otpForm"  class="w-full max-w-100  m-auto bg-white rounded-2xl shadow-2xl p-5  ">
+      <div class="size-10 rounded-full bg-accent my-4 m-auto flex items-center justify-center "><i
+          class="fa-solid fa-phone"></i></div>
+      <h2 class="text-center font-bold text-xl mb-3">Authentification de compte</h2>
+      <p class="text-center text-[15px] text-muted">Nous avons envoyés un code à 6 chiffre au <span id="E-mail"
+          class="text-black font-bold">kivumousse@gmail.com</span></p>
+      <div class="my-7">
+      <div class="flex justify-center gap-3 ">
+        <input type="text" name="" id=""
+          class="otp-input border border-gray-200 size-10 rounded-lg text-center outline-none focus:border-double focus:border-4 focus:border-accent"
+          maxlength="1">
+        <input type="text" name="" id=""
+          class="otp-input border border-gray-200 size-10 rounded-lg text-center outline-none focus:border-double focus:border-4 focus:border-accent"
+          maxlength="1">
+        <input type="text" name="" id=""
+          class="otp-input border border-gray-200 size-10 rounded-lg text-center outline-none focus:border-double focus:border-4 focus:border-accent"
+          maxlength="1">
+        <input type="text" name="" id=""
+          class="otp-input border border-gray-200 size-10 rounded-lg text-center outline-none focus:border-double focus:border-4 focus:border-accent"
+          maxlength="1">
+        <input type="text" name="" id=""
+          class="otp-input border border-gray-200 size-10 rounded-lg text-center outline-none focus:border-double focus:border-4 focus:border-accent"
+          maxlength="1">
+        <input type="text" name="" id=""
+          class="otp-input border border-gray-200 size-10 rounded-lg text-center outline-none focus:border-double focus:border-4 focus:border-accent"
+          maxlength="1">
+      </div>
+      <p id="otpMsg" class="text-red-500 text-center text-[12px] mt-2"> </p>
+    </div>
+      <div class="flex justify-center items-center my-4 gap-2">
+        <p><i class="fa-regular fa-clock mr-1"></i>00:<span id="time">59</span></p>
+        <span class="block size-1 bg-muted rounded-full"></span>
+        <button id="resendBtn"
+          class="underline underline-offset-3 decoration-accent decoration-2 text-[14px] font-semibold cursor-pointer">Renvoyer
+          le code</button>
+      </div>
+      <button id="verifyBtn" class="w-full bg-btn font-semibold text-white py-3 px-4 rounded-lg mb-4 cursor-pointer active:opacity-90">Vérifier</button>
+      <button
+        class="block m-auto text-[14px] text-[#8d8c8c] mb-4 underline underline-offset-3 decoration-accent decoration-2 cursor-pointer"><i
+          class="fa-solid fa-arrow-left"></i> Modifier le numéro</button>
+
+      <small class="block text-center text-muted">Stock CD V1.00</small>
+    </section>
+
+    <!--Remember password form-->
+
+    <section id="rememberForm" hidden class="w-full max-w-100  m-auto bg-white rounded-2xl shadow-2xl p-5  ">
+      <div class="bg-accent m-auto size-10 flex items-center justify-center rounded-full my-4 text-xl"><i
+          class="fa-solid fa-lock"></i></div>
+      <h2 class="text-xl font-bold text-center ">Mot de passe oublié ?</h2>
+      <p class="text-muted text-[14px] my-4 text-center">choisissez comment vous souhaitez réinitialiser votre accès
+        boutique</p>
+
+      <div class="flex gap-4 items-stretch">
+        <div
+          class="w-full border border-gray-200 rounded-lg p-2  shadow-2xs has-checked:border-accent  border-double has-checked:bg-accent/10">
+          <input type="radio" name="reinitialisation" id="mdpReiniMail" class="hidden" checked>
+          <label for="mdpReiniMail" class="block"><i class="fa-regular fa-envelope "></i> <br>email</label>
+          <small>Envoyé par mail</small>
+        </div>
+        <div
+          class="w-full border border-gray-200 rounded-lg p-2  shadow-2xs  has-checked:border-accent  border-double has-checked:bg-accent/10 ">
+          <input type="radio" name="reinitialisation" id="mdpReiniTel" class="hidden">
+          <label for="mdpReiniTel" class="block"><i class="fa-solid fa-phone "></i><br>SMS</label>
+          <small>Envoyé par mobile</small>
+        </div>
+      </div>
+      <div class="my-4">
+        <div>
+
+          <label for="mailRein">Adresse mail</label>
+          <div class="relative">
+            <input type="email" class="input placeholder:text-[14px]" id="mailRein" placeholder="kivumousse@gmail.com"
+              required>
+            <i class="fa-regular fa-envelope absolute right-4 top-1/2 translate-y-[-50%] text-muted"></i>
+          </div>
+
+        </div>
+        <div hidden>
+          <label for="TelRein">Contact </label>
+          <div class="relative">
+            <input type="tel" class="input placeholder:text-[14px]" id="TelRein" placeholder="243 9xxxxxxxx" required>
+            <i class="fa-solid fa-phone absolute right-4 top-1/2 translate-y-[-50%] text-muted"></i>
+          </div>
+
+        </div>
+      </div>
+      <button class="w-full py-2 px-4 rounded-lg font-semibold bg-btn text-white  mb-4 cursor-pointer">Envoyer le code
+        <i class="fa-solid fa-arrow-right"></i></button>
+      <div class="flex items-center justify-center-safe text-[14px] gap-2 text-muted">
+        <p>Vous vous souvenez ?</p>
+        <p class=" text-black underline underline-offset-3 decoration-accent decoration-2 font-semibold">Retour à la
+          connexion</p>
+      </div>
+
+    </section>
+
+    <!-- Toast section -->
+     
+    <section id="toast" class="fixed inset-0 flex items-center justify-center scale-80 opacity-0 pointer-events-none transition-all  duration-600    backdrop-blur-sm  text-green-400 z-80 border border-red-400">
+      <div class=" w-55 shadow-2xl rounded-xl flex items-center gap-3 bg-white justify-center p-5  ">
+        <div class="size-9 flex items-center justify-center rounded-full bg-[#fafafa] border border-green-400/10   shrink-0"><i class="fa-solid fa-circle-check"></i></div>
+        <p>connexion réussi </p>
+      </div>
+      
+    </section>
+
+    <!--loading section-->
+    
+    <div id="loading" hidden class="fixed inset-0 bg-white flex flex-col gap-4 items-center justify-center z-90 font-semibold" >
+      <p>chargement </p>
+      <div class="size-10 border-2 border-t-btn border-accent rounded-full animate-spin"></div> 
+    </div>
+
+
+  </main>
+
+  </div>
+
+
+</body>
+
+</html>

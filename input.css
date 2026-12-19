@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import url(../fichier/font/Inter-VariableFont_opsz\,wght.ttf);
+
+@theme{
+    --font-family:'Inter', sans-serif;
+   --background-image-degrade: linear-gradient(115deg, 
+            #E8FAC8 0%,
+            #EFFCC9 25%,
+            #F6FFDA 55%,
+            #FCFFF3 85%,
+            #FFFFFF 100%
+   );
+    --color-btn:#0F172A; ;
+    --color-accent:#C9F37D;
+    --color-bg: #F8FAFC;
+    --bg-card: #fff;
+    --color-white: #FFF;
+    --color-muted: #888;
+}
