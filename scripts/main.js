@@ -11,3 +11,4 @@ logForm.addEventListener('submit', logInUsers)
 
 const verifyBtn = document.querySelector('#verifyBtn').addEventListener('click', isCompareTrue)
 const resendOtpBtn = document.querySelector('#resendBtn').addEventListener('click', regenerateOtpCode)
+
